@@ -1,0 +1,132 @@
+format = """
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$python\
+$lua\
+$nodejs\
+$golang\
+$haskell\
+$rust\
+$ruby\
+$package\
+$aws\
+$docker_context\
+$jobs\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = true
+palette = 'vivid'
+
+[directory]
+style = 'bold fg:blue'
+format = '[$path ]($style)'
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = false
+
+[directory.substitutions]
+'Documents' = '󰈙'
+'Downloads' = ' '
+'Music' = ' '
+'Pictures' = ' '
+
+[git_branch]
+style = 'bold fg:green'
+symbol = ' '
+format = '[on](fg:white) [$symbol$branch ]($style)'
+
+[git_status]
+style = 'bold fg:red'
+format = '([$all_status$ahead_behind]($style) )'
+
+[fill]
+symbol = ' '
+
+[python]
+style = 'bold fg:yellow'
+symbol = ' '
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+pyenv_version_name = true
+pyenv_prefix = ''
+
+[lua]
+style = 'bold fg:purple'
+symbol = ' '
+
+[nodejs]
+style = 'bold fg:lime'
+symbol = ' '
+
+[golang]
+style = 'bold fg:cyan'
+symbol = ' '
+
+[haskell]
+style = 'bold fg:magenta'
+symbol = ' '
+
+[rust]
+style = 'bold fg:orange'
+symbol = ' '
+
+[ruby]
+style = 'bold fg:red'
+symbol = ' '
+
+[package]
+style = 'bold fg:yellow'
+symbol = '󰏗 '
+
+[aws]
+symbol = ' '
+style = 'bold fg:orange'
+format = '[$symbol($profile )(\[$duration\] )]($style)'
+
+[docker_context]
+symbol = ' '
+style = 'bold fg:cyan'
+format = '[$symbol]($style) $path'
+detect_files = ['docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
+detect_extensions = ['Dockerfile']
+
+[jobs]
+symbol = ' '
+style = 'bold fg:red'
+number_threshold = 1
+format = '[$symbol]($style)'
+
+[cmd_duration]
+min_time = 500
+style = 'bold fg:white'
+format = '[$duration]($style)'
+
+[palettes.vivid]
+blue = '#61AFEF'
+cyan = '#56B6C2'
+green = '#98C379'
+lime = '#50FA7B'
+yellow = '#FFD166'
+orange = '#FF9E64'
+red = '#FF5555'
+purple = '#C678DD'
+magenta = '#FF79C6'
+white = '#F8F8F2'
+gray = '#ABB2BF'
+black = '#1A1B26'
+
+[palettes.onedark]
+dark_blue='#61afef'
+blue='#56b6c2'
+red='#e06c75'
+green='#98c379'
+purple='#c678dd'
+cyan='#56b6c2'
+orange='#be5046'
+yellow='#e5c07b'
+gray='#828997'
+white='#abb2bf'
+black='#2c323c'
