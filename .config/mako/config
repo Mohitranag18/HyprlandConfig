@@ -1,0 +1,44 @@
+# Position & Size
+anchor=top-right
+margin=10
+padding=12,16
+width=350
+height=100
+border-size=2
+border-radius=8
+
+# Timing
+default-timeout=5000
+ignore-timeout=0
+
+# Font
+font=JetBrainsMono Nerd Font Mono 11
+
+# Colors (Nord theme)
+background-color=#2E3440AA
+text-color=#D8DEE9
+border-color=#5E81ACFF
+progress-color=over #3B4252FF
+
+# Icons
+icon-path=/usr/share/icons/Papirus-Dark
+max-icon-size=32
+
+# Misc
+markup=1
+actions=1
+format=<b>%s</b>\n%b
+
+# Urgency styles
+[urgency=low]
+border-color=#A3BE8CEE
+default-timeout=3000
+
+[urgency=normal]
+border-color=#5E81ACFF
+default-timeout=5000
+
+[urgency=high]
+border-color=#BF616AFF
+text-color=#BF616A
+default-timeout=0
