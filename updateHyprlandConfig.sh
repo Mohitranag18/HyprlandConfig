@@ -16,7 +16,7 @@ mkdir -p "$REPO_DIR/.config/starship"
 cp -r "$CONFIG_DIR"/hypr/* "$REPO_DIR/.config/hypr/"
 cp -r "$CONFIG_DIR"/waybar/* "$REPO_DIR/.config/waybar/"
 cp -r "$CONFIG_DIR"/mako/* "$REPO_DIR/.config/mako/"
-cp "$CONFIG_DIR"/starship/* "$REPO_DIR/.config/starship/"
+cp -r "$CONFIG_DIR"/starship/* "$REPO_DIR/.config/starship/"
 
 # 3. Move into the repo folder to run Git operations
 cd "$REPO_DIR" || exit
