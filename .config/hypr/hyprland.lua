@@ -8,7 +8,27 @@
 -- You can (and should!!) split this configuration into multiple files
 -- Create your files separately and then require them like this:
 -- require("myColors")
+-- Read pywal colors
+local function read_wal_colors()
+    local colors = {}
+    local f = io.open(os.getenv("HOME") .. "/.cache/wal/colors-hyprland.conf", "r")
+    if not f then return nil end
+    for line in f:lines() do
+        local key, value = line:match("%$(%w+)%s*=%s*(.+)")
+        if key and value then
+            colors[key] = value:gsub("%s+", "")
+        end
+    end
+    f:close()
+    return colors
+end
 
+local wal = read_wal_colors()
+
+-- Fallback colors if wal hasn't run yet
+local active1  = (wal and wal.color1) or "rgba(75f1faee)"
+local active2  = (wal and wal.color2) or "rgba(00bcd4ee)"
+local inactive = (wal and wal.color0) or "rgba(595959aa)"
 
 ------------------
 ---- MONITORS ----
@@ -31,8 +51,8 @@ hl.monitor({
 local terminal    = "kitty"
 local fileManager = "nemo"
 local browser = "google-chrome-stable"
-local launcher = "rofi -show drun -show-icons"
-local runner = "rofi -show run"
+local launcher = "tofi-drun | xargs hyprctl dispatch exec --"
+local runner   = "tofi-run | xargs hyprctl dispatch exec --"
 
 -------------------
 ---- AUTOSTART ----
@@ -45,9 +65,9 @@ local runner = "rofi -show run"
 --
 hl.on("hyprland.start", function ()	
   hl.exec_cmd("waybar")
-  hl.exec_cmd("wpaperd -d")
   hl.exec_cmd("playerctld daemon")
   hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("~/.config/hypr/start-wallpaper.sh")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
 
@@ -94,8 +114,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(75f1faee)", "rgba(00bcd4ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {active1, active2}, angle = 45 },
+            inactive_border = inactive,
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -113,7 +133,7 @@ hl.config({
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
-        inactive_opacity = 0.7,
+        inactive_opacity = 0.8,
 
         shadow = {
             enabled      = true,

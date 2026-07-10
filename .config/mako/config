@@ -5,7 +5,7 @@ padding=12,16
 width=350
 height=100
 border-size=2
-border-radius=8
+border-radius=0
 
 # Timing
 default-timeout=5000
@@ -14,11 +14,11 @@ ignore-timeout=0
 # Font
 font=JetBrainsMono Nerd Font Mono 11
 
-# Colors (Nord theme)
-background-color=#2E3440AA
-text-color=#D8DEE9
-border-color=#5E81ACFF
-progress-color=over #3B4252FF
+# Colors (filled by wal)
+background-color=#0d141f
+text-color=#c2c4c7
+border-color=#4D6FA6
+progress-color=over #897697
 
 # Icons
 icon-path=/usr/share/icons/Papirus-Dark
@@ -31,14 +31,14 @@ format=<b>%s</b>\n%b
 
 # Urgency styles
 [urgency=low]
-border-color=#A3BE8CEE
+border-color=#A3BE8C
 default-timeout=3000
 
 [urgency=normal]
-border-color=#5E81ACFF
+border-color=#4D6FA6
 default-timeout=5000
 
 [urgency=high]
-border-color=#BF616AFF
+border-color=#BF616A
 text-color=#BF616A
 default-timeout=0
